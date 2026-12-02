@@ -1,24 +1,46 @@
 # ZorVaKQuest
 
-Juego personal top-down en Godot 4, inspirado principalmente en Princess Quest de FNaF. Prototipo con recursos provisionales.
+Juego personal top-down en Godot 4. Vision aprobada: aventura RPG original de exploracion, combate y puzzles protagonizada por ZorVaK, el Ranger viajero dimensional. El prototipo actual usa recursos provisionales; no representa aun todo el diseno aprobado.
+
+## Diseno y fuentes de verdad
+
+- [Diseno publico](docs/GDD_Publico.md): vision, decisiones aprobadas y diferencias frente al estado jugable.
+- Biblia v0.1 y GDD completo: fuentes de trabajo privadas conservadas localmente, excluidas del repositorio publico. No se publican sus antecedentes biograficos.
+- [Backlog verificable](docs/Backlog.md): dependencias y criterios de aceptacion.
+
+La aclaracion mas reciente del autor cambia el inicio: solo arco al llegar, espada luminosa encontrada en la mazmorra. La nueva beta implementa la primera etapa con arco; el hallazgo de espada pertenece al siguiente corte. El [plano aprobado del Nivel 1](docs/Nivel_1.md) describe tambien partes aun no implementadas. Las fuentes privadas conservan las decisiones anteriores como historial; las instrucciones y aclaraciones actuales prevalecen.
+
+## Probar la beta 0.2 (arranque actual)
+
+Abre el `project.godot` de la raiz y pulsa **F5**: arranca `beta/nivel_1.tscn`.
+
+- WASD/flechas: mover y orientar. Espacio/click: disparar. E: interactuar, empujar cajas o atravesar puertas. TAB: plano. R tras morir: reintentar sala.
+- Llegada con dummy y mecanismos, Hall de ocho puertas, cinco salas con objetivo y una misteriosa, cinco marcas y minijefe limo.
+- Termina al llegar al segundo Hall. Espada, sombras, llaves y jefe final no estan implementados todavia.
+- Salas completas se conservan al morir **solo durante esta partida**, sin guardado en disco. Incompletas se reinician al reentrar. Sin caidas ni mejoras de armas; arte provisional.
+- [Informe, controles, supuestos, archivos y pruebas](docs/Beta_0.2.md).
+
+Las salas beta se generan al ejecutar; para probarlas usa F5, no solo la vista 2D del editor. El prototipo anterior sigue disponible en `mundo.tscn` con F6.
 
 ## Versiones del repositorio
+
+Preparacion de una primera release publica: [guia para Beta 0.5](docs/Publicar_Beta_0.5.md). Licencia, titular y modelo de publicacion pendientes de confirmar; aun no hay ejecutable exportado ni release creada. La Biblia local queda excluida de nuevas adiciones por `.gitignore`; revisar tambien documentos que repitan antecedentes privados.
 
 - `main`: version nueva con salud, persecucion, puerta y salida. Proyecto unificado en la raiz.
 - `beta-0.1`: version original que se abria antes de la unificacion, con espada y un enemigo, sin las mecanicas nuevas. Tambien se abre desde el `project.godot` de la raiz.
 
 Guarda tus cambios antes de cambiar de rama y cierra Godot para no mezclar escenas abiertas de distintas versiones.
 
-## Probar el nivel
+## Probar el prototipo anterior (conservado)
 
 1. Usa la carpeta principal del repositorio: `C:\Users\ZorVa\Desktop\Proyectos\ZorVaKQuest`. El proyecto actualizado ya esta aqui; no hay que copiarlo a otra subcarpeta.
-2. Importa/abre el `project.godot` de esa carpeta y pulsa F5. Si Godot estaba abierto durante la unificacion, cierralo sin guardar escenas antiguas y vuelve a abrirlo.
+2. Abre `mundo.tscn` y pulsa F6. F5 abre ahora la beta nueva.
 3. Muevete con WASD o flechas. Recoge la espada al noroeste, en (-307, -546).
 4. Ataca con Espacio/click izquierdo. Derrota a los dos enemigos rojos.
 5. La puerta dorada del recinto al noreste se abre cuando ambos mueren. Entra en el cuadrado verde para terminar.
 6. R o el boton de la interfaz reinician tras muerte o victoria.
 
-## Implementado
+## Implementado en el prototipo anterior
 
 - Movimiento normalizado en 8 direcciones y memoria de direccion.
 - Barrido de espada de 120 grados y un impacto por enemigo por ataque.
@@ -50,29 +72,28 @@ La persecucion actual no busca rutas alrededor de obstaculos. Los enemigos se de
 | exit.gd | Completa el nivel al entrar con la puerta abierta. |
 | hud.gd | Corazones, objetivos y reintento. |
 | espada_item.gd | Recogida de espada. |
-| PROMPT_OPENCODE.md | Prompt para continuar con curacion, drops y dialogos. |
 
 ## Validacion
 
-29 comprobaciones automaticas (13 de salud/combate/reinicio y 16 de impulso/persecucion/progresion). Incluyen colision real de puerta, persecucion y linea de vision, un impacto por barrido, impulso visual sin desplazar cuerpo, victoria y restauracion al reiniciar. No se hizo una revision visual de la interfaz.
+137 comprobaciones automaticas: 13 originales de salud/combate, 16 originales de progresion, 60 de la beta y 48 de impactos contra limos. La suite de impactos tambien pasa a 30 y 120 pasos fisicos/s sin cambiar la configuracion del juego. Revision de capturas reales de cuatro salas beta, no una partida manual completa. Detalle en `docs/Beta_0.2.md`.
 
 ```powershell
 godot --headless --path . --script res://tests/smoke.gd
 godot --headless --path . --script res://tests/progression.gd
+godot --headless --path . --script res://tests/beta.gd
+godot --headless --path . --script res://tests/arrow_hits.gd
 ```
 
 El proyecto declara 4.7 en config/features; no se cambio esa configuracion. Usa preferentemente la version con la que trabajabas.
 
 ## Guardar este avance en tu repo existente
 
-Desde la carpeta que contiene project.godot, revisa los cambios y luego guarda:
+Desde la carpeta que contiene project.godot, revisa primero los cambios. No usar `git add .` ni `git add -A` antes de revisar privacidad, licencia y archivos de la entrega:
 
 ```powershell
-git status
+git status --short
 git diff
-git add .
-git commit -m "Impulso visual, persecucion y salida desbloqueable"
-git push
+git diff --cached
 ```
 
-El .gitignore excluye .godot y exportaciones. Conserva escenas, recursos originales y archivos .uid. No se modifico tu repositorio remoto desde esta entrega.
+Despues se seleccionan explicitamente los archivos publicables, se revisa el diff preparado y se confirma commit/publicacion. El .gitignore excluye .godot, exportaciones, Biblia y GDD privados; no elimina contenido ya rastreado ni historial. Conserva escenas, recursos originales y archivos .uid. Un respaldo del codigo en GitHub no implica crear una release ni publicar los archivos privados.

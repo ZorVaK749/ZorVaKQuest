@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZorVaKQuest - Boceto del Nivel 1</title>
+<style>
+  :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #0c0915; color: #ede7fc; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  header, footer { max-width: 1120px; margin: auto; padding: 22px; }
+  h1 { font-size: clamp(23px, 4vw, 36px); margin: 0 0 8px; }
+  p { color: #bdb1d2; line-height: 1.6; margin: 8px 0; }
+  .eyebrow { color: #6ce7ed; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+  .toolbar { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 18px; }
+  button { background: #302044; color: #fff; border: 1px solid #72558c; border-radius: 8px; padding: 9px 14px; cursor: pointer; }
+  button:hover { background: #49305e; }
+  input { accent-color: #71eced; }
+  .viewport { height: 79vh; overflow: auto; border-block: 1px solid #382748; background: #08060f; }
+  svg { display: block; width: 1100px; max-width: none; height: auto; margin: 0 auto; }
+  .room { fill: url(#tiles); stroke: #76508f; stroke-width: 13; }
+  .corridor { fill: #322442; stroke: #533b6b; stroke-width: 3; }
+  .label { font-size: 22px; font-weight: 650; fill: #f3e8ff; text-anchor: middle; paint-order: stroke; stroke: #21152e; stroke-width: 6px; stroke-linejoin: round; }
+  .sub { font-size: 15px; font-weight: 450; fill: #c8b9d9; text-anchor: middle; paint-order: stroke; stroke: #21152e; stroke-width: 4px; }
+  .hole { fill: #080710; stroke: #81629d; stroke-width: 3; stroke-dasharray: 6 4; }
+  .door { stroke: #b69acc; stroke-width: 5; }
+  .route { fill: none; stroke: #7af2ed; stroke-width: 3; stroke-dasharray: 7 9; opacity: .4; }
+  .optional { fill: #35233e; stroke: #6b4b7b; stroke-width: 13; }
+  .no-labels .labels { display: none; }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 14px; margin: 14px 0; }
+  .legend span::before { content: ''; display: inline-block; width: 11px; height: 11px; margin-right: 8px; background: var(--dot); border-radius: 2px; }
+  footer strong { color: #e6d7fa; }
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">ZorVaKQuest / laboratorio de diseno / 01</div>
+  <h1>Una mazmorra, dos etapas.</h1>
+  <p>Maqueta visual beta: recorrido de abajo hacia arriba. Distribucion propuesta, no nivel jugable ni arte final.</p>
+  <div class="toolbar">
+    <label for="zoom">Zoom</label><input id="zoom" type="range" min="550" max="1800" step="50" value="1100">
+    <button id="labels" type="button" aria-pressed="true">Ocultar etiquetas</button>
+    <button id="start" type="button">Ir a la llegada ↓</button>
+    <span style="color:#a99abf;font-size:13px">Desplazate para recorrer el mapa.</span>
+  </div>
+</header>
+<main class="viewport" id="viewport" aria-label="Plano desplazable del Nivel 1">
+<svg id="map" viewBox="0 0 1200 1880" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="map-title map-desc">
+<title id="map-title">Plano beta de la mazmorra de ZorVaKQuest</title>
+<desc id="map-desc">Desde abajo: llegada con dummy y mecanismos; primer Hall con ocho puertas y seis habitaciones laterales; puerta de cinco marcas, minijefe limo, segundo Hall con cuatro salas, cerradura y jefe final arriba. Piedra morada, luces cian y huecos no transitables propuestos.</desc>
+<defs>
+  <pattern id="tiles" width="60" height="44" patternUnits="userSpaceOnUse">
+    <rect width="60" height="44" fill="#342441"/>
+    <path d="M0 0H60 M0 44H60 M0 0V44 M60 0V44 M30 0V22 M0 22H60" stroke="#493354" stroke-width="2"/>
+    <path d="M6 7L13 5 M39 30L47 33" stroke="#533c60" stroke-width="2" opacity=".55"/>
+  </pattern>
+  <radialGradient id="light"><stop stop-color="#6dfbff" stop-opacity=".48"/><stop offset="1" stop-color="#39d9ef" stop-opacity="0"/></radialGradient>
+  <radialGradient id="swordlight"><stop stop-color="#fff8d4" stop-opacity=".65"/><stop offset="1" stop-color="#c6a9ff" stop-opacity="0"/></radialGradient>
+  <g id="torch">
+    <circle r="47" fill="url(#light)"/>
+    <rect x="-5" y="3" width="10" height="17" rx="2" fill="#877094"/>
+    <path d="M0-17 Q17-2 4 8 Q-11 12-10 0Z" fill="#48d7ef"/>
+    <path d="M0-11 Q8 0 1 6 Q-5 4-3-2Z" fill="#d3ffff"/>
+  </g>
+  <g id="slime">
+    <ellipse cy="17" rx="23" ry="7" fill="#080912" opacity=".5"/>
+    <path d="M-24 12Q-24-15 0-16Q24-15 24 12Q9 23-9 20Z" fill="#7dbd8c" stroke="#b8f0b6" stroke-width="2"/>
+    <ellipse cx="-8" cy="-7" rx="7" ry="4" fill="#c5f3c7" opacity=".7"/>
+    <path d="M-7 3V7 M7 3V7" stroke="#182c30" stroke-width="4"/>
+  </g>
+  <g id="shadow">
+    <ellipse cy="22" rx="23" ry="8" fill="#08050e"/>
+    <path d="M-23 22L-17-9Q0-38 17-9L23 22 10 15 0 24-10 15Z" fill="#130d24" stroke="#ac85d4" stroke-width="2"/>
+    <path d="M-10-5L-4-3 M5-3L11-5" stroke="#b6d8ff" stroke-width="3"/>
+  </g>
+  <g id="box">
+    <rect x="-18" y="-18" width="36" height="36" rx="2" fill="#87684f" stroke="#d0ac78" stroke-width="3"/>
+    <path d="M-14-14L14 14 M14-14L-14 14" stroke="#c29a6b" stroke-width="4"/>
+  </g>
+  <g id="plate"><rect x="-23" y="-19" width="46" height="38" rx="3" fill="#393545" stroke="#d3bff0" stroke-width="3"/><rect x="-13" y="-10" width="26" height="20" fill="#78638b"/></g>
+  <g id="lever"><rect x="-15" y="5" width="30" height="13" rx="3" fill="#9d8ca9"/><path d="M0 6L11-19" stroke="#e9d4af" stroke-width="6"/><circle cx="11" cy="-19" r="7" fill="#eab879"/></g>
+  <g id="jar"><path d="M-8-17H8L6-8Q24 18 8 23H-8Q-24 18-6-8Z" fill="#8e6195" stroke="#bf8abb" stroke-width="2"/><path d="M-12 5H12" stroke="#dfb1d7" stroke-width="3"/></g>
+  <g id="chest"><rect x="-24" y="-11" width="48" height="32" rx="3" fill="#756080" stroke="#d5b879" stroke-width="3"/><path d="M-24 0H24 M0-10V20" stroke="#d5b879" stroke-width="4"/><rect x="-5" y="1" width="10" height="10" fill="#ffe9a7"/></g>
+</defs>
+<rect width="1200" height="1880" fill="#0c0915"/>
+
+<!-- Conexiones: se dibujan detras de las paredes. -->
+<g class="corridor">
+  <rect x="575" y="245" width="50" height="100"/>
+  <rect x="350" y="395" width="100" height="44"/><rect x="750" y="395" width="100" height="44"/>
+  <rect x="350" y="595" width="100" height="44"/><rect x="750" y="595" width="100" height="44"/>
+  <rect x="575" y="710" width="50" height="245"/>
+  <rect x="335" y="1000" width="95" height="44"/><rect x="770" y="1000" width="95" height="44"/>
+  <rect x="335" y="1180" width="95" height="44"/><rect x="770" y="1180" width="95" height="44"/>
+  <rect x="335" y="1360" width="95" height="44"/><rect x="770" y="1360" width="95" height="44"/>
+  <rect x="575" y="1460" width="50" height="140"/>
+</g>
+
+<!-- Sala final: diseno del jefe pendiente. -->
+<rect class="room" x="400" y="65" width="400" height="180" rx="3"/>
+<use href="#torch" x="425" y="110"/><use href="#torch" x="775" y="110"/>
+<circle cx="600" cy="155" r="61" fill="#100b1d" stroke="#9465c4" stroke-width="2"/>
+<use href="#shadow" transform="translate(600 150) scale(1.7)"/>
+<g class="labels"><text class="label" x="600" y="97">JEFE FINAL</text><text class="sub" x="600" y="221">Absorber oscuridad · recuperar brillo</text></g>
+<path d="M573 246H627" stroke="#b7a0df" stroke-width="8"/>
+<path d="M579 262Q600 235 621 262L622 302 612 295 602 306 590 296 578 304Z" fill="#20122f" stroke="#9e7bc8" stroke-width="2"/>
+<rect x="591" y="271" width="18" height="16" fill="#edd99a"/>
+<g class="labels"><text class="sub" x="855" y="278">2 mitades + luz de espada</text><text class="sub" x="855" y="300">El sello consume toda la carga</text></g>
+
+<!-- Segundo Hall y cuatro ramificaciones. -->
+<rect class="room" x="450" y="345" width="300" height="365"/>
+<rect class="room" x="100" y="340" width="250" height="160"/>
+<rect class="room" x="850" y="340" width="250" height="160"/>
+<rect class="room" x="100" y="540" width="250" height="175"/>
+<rect class="room" x="850" y="540" width="250" height="175"/>
+<g stroke="#44304e" stroke-width="48"><path d="M450 395V439 M750 395V439 M450 595V639 M750 595V639 M575 710H625 M575 345H625"/></g>
+<use href="#torch" x="475" y="480"/><use href="#torch" x="725" y="480"/>
+<use href="#torch" x="475" y="665"/><use href="#torch" x="725" y="665"/>
+<path class="hole" d="M540 440L568 427 582 443 566 476 541 465Z"/>
+<path class="hole" d="M636 592L670 580 683 610 664 631 639 620Z"/>
+<g class="labels"><text class="label" x="600" y="522">HALL II</text><text class="sub" x="600" y="548">Espada · sombras · llave</text></g>
+
+<use href="#lever" x="165" y="430"/><use href="#lever" x="225" y="430"/><use href="#lever" x="285" y="430"/>
+<g class="labels"><text class="label" x="225" y="371">PATRON DE PALANCAS</text><text class="sub" x="225" y="477">Pista y regla por definir</text></g>
+<!-- Intercambio aprobado: espada en la primera entrada izquierda del Hall II. -->
+<g transform="translate(-750 200)">
+<use href="#torch" x="879" y="416"/><use href="#torch" x="1070" y="416"/>
+<circle cx="975" cy="426" r="61" fill="url(#swordlight)"/>
+<path d="M975 394V444 M958 441H992 M975 444V460" stroke="#fff1c9" stroke-width="6"/>
+<g class="labels"><text class="label" x="975" y="371">ANTORCHAS / ESPADA</text><text class="sub" x="975" y="480">Puzzle antes del hallazgo</text></g>
+</g>
+
+<g transform="translate(750 -200)">
+<path class="hole" d="M112 592H211L227 624 196 643H112Z"/>
+<path class="hole" d="M272 655H338V700H254Z"/>
+<use href="#shadow" x="260" y="610"/><use href="#chest" x="158" y="674"/>
+<g class="labels"><text class="label" x="225" y="571">SOMBRAS A</text><text class="sub" x="225" y="697">Media llave · media carga</text></g>
+</g>
+<path class="hole" d="M909 553H950L969 603 932 627 911 600Z"/>
+<path class="hole" d="M992 640H1087V701H1042L1022 668Z"/>
+<use href="#shadow" x="985" y="605"/><use href="#chest" x="1047" y="582"/>
+<g class="labels"><text class="label" x="975" y="571">SOMBRAS B</text><text class="sub" x="975" y="746">Media llave · media carga</text></g>
+
+<!-- Minijefe como umbral entre ambas etapas. -->
+<rect class="room" x="495" y="772" width="210" height="104"/>
+<path d="M575 772H625 M575 876H625" stroke="#44304e" stroke-width="48"/>
+<use href="#slime" transform="translate(600 827) scale(1.8)"/>
+<g class="labels"><text class="label" x="365" y="820">MINIJEFE LIMO</text><text class="sub" x="360" y="846">Bloquea el pasillo</text></g>
+
+<!-- Primer Hall: entrada + seis laterales + salida = ocho puertas. -->
+<rect class="room" x="430" y="950" width="340" height="520"/>
+<g class="room"><rect x="85" y="950" width="250" height="145"/><rect x="865" y="950" width="250" height="145"/><rect x="85" y="1130" width="250" height="145"/><rect x="865" y="1130" width="250" height="145"/><rect x="85" y="1310" width="250" height="145"/><rect x="865" y="1310" width="250" height="145"/></g>
+<g stroke="#44304e" stroke-width="48"><path d="M430 1000V1044 M770 1000V1044 M430 1180V1224 M770 1180V1224 M430 1360V1404 M770 1360V1404 M575 1470H625"/></g>
+<path class="hole" d="M452 1065L493 1050 512 1079 493 1121 454 1112Z"/>
+<path class="hole" d="M695 1264L747 1251V1320L716 1341 694 1313Z"/>
+<path class="hole" d="M461 1392L496 1375 509 1398 495 1445H459Z"/>
+<use href="#torch" x="452" y="985"/><use href="#torch" x="748" y="985"/>
+<use href="#torch" x="452" y="1138"/><use href="#torch" x="748" y="1138"/>
+<use href="#torch" x="452" y="1322"/><use href="#torch" x="748" y="1322"/>
+<use href="#jar" x="541" y="1129"/><use href="#jar" x="660" y="1287"/>
+<use href="#slime" x="620" y="1066"/><use href="#slime" x="550" y="1366"/>
+<path class="route" d="M600 1450V1270 M600 1160V1010"/>
+<g class="labels"><text class="label" x="600" y="1200">HALL I</text><text class="sub" x="600" y="1227">8 puertas · 6 salas laterales</text><text class="sub" x="600" y="1250">Antorchas en los laterales</text></g>
+
+<!-- Puerta con exactamente cinco marcadores: dos encendidos solo a modo ilustrativo. -->
+<rect x="548" y="921" width="104" height="43" rx="4" fill="#201329" stroke="#c1a4dc" stroke-width="4"/>
+<g stroke-width="2"><g fill="#8effef" stroke="#c9fff8"><rect x="555" y="932" width="13" height="13"/><rect x="573" y="932" width="13" height="13"/></g><g fill="#392848" stroke="#9275ac"><rect x="591" y="932" width="13" height="13"/><rect x="609" y="932" width="13" height="13"/><rect x="627" y="932" width="13" height="13"/></g></g>
+<g class="labels"><text class="sub" x="850" y="919">5 cuadrados = 5 salas completadas</text></g>
+
+<!-- Lateral superior izquierdo: combate + palanca. -->
+<use href="#slime" x="157" y="1043"/><use href="#lever" x="281" y="1041"/>
+<path class="hole" d="M213 1006L242 998 254 1026 235 1068 210 1059Z"/>
+<g class="labels"><text class="label" x="210" y="979">LIMO + PALANCA</text></g>
+<!-- Antorchas. -->
+<use href="#torch" x="899" y="1045"/><use href="#torch" x="1080" y="1045"/>
+<rect x="969" y="1011" width="45" height="53" fill="#4f3b5e" stroke="#856a96" stroke-width="3"/>
+<g class="labels"><text class="label" x="990" y="979">ANTORCHAS</text></g>
+<!-- Ayuda visual opcional grabada en la pared; no contiene solucion unica. -->
+<path class="hole" d="M102 1145L142 1140 157 1167 137 1192 103 1180Z"/>
+<rect x="175" y="1210" width="95" height="25" rx="2" fill="#392945" stroke="#8d74a1"/>
+<path d="M187 1228V1216 M207 1216V1228 M227 1228L236 1216 M250 1216V1228" stroke="#bca8cb" stroke-width="3"/>
+<g class="labels"><text class="label" x="210" y="1160">CASI VACIA</text><text class="sub" x="210" y="1190">Sin marcador</text><text class="sub" x="210" y="1260">Pista visual en la pared</text></g>
+<!-- Combate. -->
+<use href="#slime" x="920" y="1218"/><use href="#slime" x="1034" y="1200"/>
+<path class="hole" d="M976 1231L1000 1226 1022 1261H966Z"/>
+<g class="labels"><text class="label" x="990" y="1160">LIMOS</text></g>
+<!-- Caja con camino en torno a un hueco. -->
+<path class="hole" d="M179 1360H238V1441H179Z"/>
+<use href="#box" x="136" y="1372"/><use href="#plate" x="285" y="1414"/>
+<g class="labels"><text class="label" x="210" y="1339">CAJA → PLACA</text><text class="sub" x="210" y="1482">Recorrido por revisar</text></g>
+<!-- Palanca. -->
+<path class="hole" d="M881 1378H1020L1037 1400 1009 1420H881Z"/>
+<use href="#lever" x="1067" y="1374"/>
+<g class="labels"><text class="label" x="990" y="1339">PALANCA</text></g>
+
+<!-- Llegada: todos los ejemplos reunidos, sin combate obligatorio. -->
+<rect class="room" x="410" y="1570" width="380" height="230"/>
+<path d="M575 1570H625" stroke="#44304e" stroke-width="48"/>
+<circle cx="475" cy="1677" r="31" fill="none" stroke="#a69be4" stroke-width="3" stroke-dasharray="5 8"/>
+<circle cx="475" cy="1677" r="9" fill="#74e6da"/>
+<path d="M543 1642V1699 M526 1666H560" stroke="#b7926f" stroke-width="6"/><circle cx="543" cy="1641" r="12" fill="#cfad81"/>
+<use href="#torch" x="750" y="1660"/><use href="#lever" x="694" y="1741"/>
+<use href="#box" x="550" y="1742"/><use href="#plate" x="611" y="1742"/>
+<g class="labels"><text class="label" x="600" y="1603">LLEGADA / APRENDIZAJE</text><text class="sub" x="476" y="1722">Caida</text><text class="sub" x="555" y="1630">Dummy</text><text class="sub" x="600" y="1832">Arco + ejemplos de mecanismos → primera puerta</text></g>
+</svg>
+</main>
+<footer>
+  <div class="legend">
+    <span style="--dot:#63e9ef">Luz cian / antorchas</span>
+    <span style="--dot:#82bd8b">Limos</span>
+    <span style="--dot:#aa85d6">Sombras</span>
+    <span style="--dot:#0b0813;border:1px solid #725587;padding:0 6px">Huecos propuestos</span>
+    <span style="--dot:#d5b879">Cofres / llave</span>
+  </div>
+  <p><strong>Confirmado:</strong> dos Halls, ocho puertas en el primero, cinco marcadores, espada posterior al arco y dos mitades de llave en rutas de sombras.</p>
+  <p><strong>Para revisar:</strong> dimensiones, posicion de huecos, enemigos y objetos. No es la solucion definitiva de los puzzles. Los marcadores encendidos son ilustrativos; no representan progreso guardado. Caidas, controles A/B y funcion final de jarrones siguen abiertos.</p>
+  <p>Arte esquematico propio, sin recursos externos. Referencia principal de lenguaje jugable: Princess Quest. <a href="../Nivel_1.md" style="color:#83e6ed">Documento de diseno</a>.</p>
+</footer>
+<script>
+  const map = document.getElementById('map');
+  const viewport = document.getElementById('viewport');
+  const zoom = document.getElementById('zoom');
+  const labels = document.getElementById('labels');
+  const centerMap = () => { viewport.scrollLeft = Math.max(0, (map.getBoundingClientRect().width - viewport.clientWidth) / 2); };
+  zoom.addEventListener('input', () => { map.style.width = zoom.value + 'px'; centerMap(); });
+  labels.addEventListener('click', () => {
+    const hidden = map.classList.toggle('no-labels');
+    labels.textContent = hidden ? 'Mostrar etiquetas' : 'Ocultar etiquetas';
+    labels.setAttribute('aria-pressed', String(!hidden));
+  });
+  const goToStart = () => { viewport.scrollTop = viewport.scrollHeight; centerMap(); };
+  document.getElementById('start').addEventListener('click', goToStart);
+  if (window.innerWidth < 800) { zoom.value = '700'; map.style.width = '700px'; }
+  requestAnimationFrame(goToStart);
+</script>
+</body>
+</html>

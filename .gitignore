@@ -11,3 +11,6 @@ export_credentials.cfg
 # Archivos temporales del sistema
 .DS_Store
 Thumbs.db
+# Antecedentes narrativos privados: conservar localmente, no publicar.
+/ZorVaK_Biblia_Lore_v0.1.md
+/docs/ZorVaKQuest_GDD.md

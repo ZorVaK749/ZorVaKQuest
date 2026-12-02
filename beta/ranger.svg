@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="48" viewBox="0 0 40 48">
+  <!-- Silueta provisional propia. No es el sprite definitivo del autor. -->
+  <ellipse cx="20" cy="44" rx="17" ry="4" fill="#0d091a" opacity=".6"/>
+  <path d="M10 32h8v12H8v-5zm12 0h8l2 7v5H22z" fill="#1b1528"/>
+  <path d="M7 39h12v6H5v-4zm14 0h12l2 2v4H21z" fill="#0b0b12"/>
+  <path d="M10 18h20l7 12-6 4-3-7v10H12V27l-3 7-6-4z" fill="#8a344f" stroke="#25182f" stroke-width="2"/>
+  <path d="M12 18l8 9 8-9v19H12z" fill="#272034"/>
+  <path d="M18 20l2 8 2-8" fill="#c9b7c9"/>
+  <circle cx="20" cy="29" r="2" fill="#bca4e9"/>
+  <path d="M6 3h28l3 11-5 9H8l-5-9z" fill="#292b40" stroke="#88839e" stroke-width="2"/>
+  <path d="M9 7h22l2 8-5 4H12l-5-4z" fill="#57c8c8"/>
+  <path d="M11 8h18l-3 4H9z" fill="#b0f3e5" opacity=".65"/>
+</svg>
