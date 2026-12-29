@@ -16,6 +16,9 @@ var transitioning: bool = false
 var message: String = ""
 var message_left: float = 0.0
 var spawn_point: Vector2 = Vector2(0, 216)
+const SWORD_TEXT := "La ultima brasa se refleja en el filo. ZorVaK levanta la espada; el arco sigue a su espalda."
+var reading := false
+var letters := 0.0
 var show_map: bool = false
 
 func _ready() -> void:
@@ -30,7 +33,7 @@ func _ready() -> void:
 	hud.level = self
 	canvas.add_child(hud)
 	_enter_room(start_room, spawn_point)
-	show_message("Bienvenido al corte beta 0.2. Solo arco. A: Espacio/click · B: E · TAB: plano.", 8.0)
+	show_message("Viajas con tu arco. A: Espacio/click · B: E · TAB: plano.", 8.0)
 
 func _process(delta: float) -> void:
 	if is_instance_valid(room) and is_instance_valid(player):
@@ -40,6 +43,8 @@ func _process(delta: float) -> void:
 		var visible_height := (get_viewport_rect().size.y - 188.0) / camera.zoom.y
 		var scroll := maxf(0.0, (room.data.size.y - visible_height) / 2.0)
 		camera.global_position = Vector2(0, clampf(player.position.y, -scroll, scroll) + 7.0)
+	if reading:
+		letters = minf(SWORD_TEXT.length(), letters + delta * 38.0)
 	message_left = maxf(0.0, message_left - delta)
 	if message_left == 0.0:
 		message = ""
@@ -47,6 +52,16 @@ func _process(delta: float) -> void:
 		hud.queue_redraw()
 
 func _unhandled_input(event: InputEvent) -> void:
+	if reading:
+		if event.is_action_pressed("beta_interact") and not event.is_echo():
+			if letters < SWORD_TEXT.length():
+				letters = SWORD_TEXT.length()
+			else:
+				reading = false
+				player.controls_locked = false
+				show_message("Espacio/click: usar arma. E lejos de objetos: alternar espada y arco.", 8.0)
+		get_viewport().set_input_as_handled()
+		return
 	if event.is_action_pressed("beta_map") and not event.is_echo() and not player.is_dead:
 		show_map = not show_map
 		player.controls_locked = show_map or transitioning
@@ -60,7 +75,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if show_map or transitioning:
 		return
 	if event.is_action_pressed("beta_interact") and not event.is_echo():
-		room.interact(player)
+		if player.has_sword and room.nearby(player).is_empty() and not player.is_attacking:
+			player.sword_selected = not player.sword_selected
+			player.queue_redraw()
+		else:
+			room.interact(player)
 		get_viewport().set_input_as_handled()
 
 func request_room(id: String, spawn: Vector2) -> void:
@@ -97,7 +116,7 @@ func _enter_room(id: String, spawn: Vector2) -> void:
 	show_map = false
 	message = ""
 	if id == "hall2":
-		show_message("Primera etapa completada. Este es el final del corte jugable, no el final del Nivel 1.", 12.0)
+		show_message("Hall II. Busca el resplandor de la puerta suroeste.", 12.0)
 
 func is_completed(id: String) -> bool:
 	return completed.get(id, false)
@@ -116,8 +135,22 @@ func requirement_met(requirement: String) -> bool:
 		return mark_count() == 5
 	return is_completed(requirement)
 
+func receive_sword() -> void:
+	if player.has_sword or room_id != "shrine":
+		return
+	player.has_sword = true
+	player.sword_selected = true
+	complete_room("shrine")
+	var pedestal = room.find_prop("sword")
+	pedestal.active = true
+	pedestal.refresh()
+	reading = true
+	letters = 0.0
+	player.controls_locked = true
+
 func requirement_hint(requirement: String) -> String:
 	match requirement:
+		"lights2": return "Sigue el orden de las brasas."
 		"marks": return "Faltan marcas: %d de 5 encendidas." % mark_count()
 		"arrival": return "Prueba el arco y completa antorcha, palanca y caja/placa."
 		"miniboss": return "El guardian sigue bloqueando el pasillo."

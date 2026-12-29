@@ -87,3 +87,11 @@ func _draw() -> void:
 	if miniboss:
 		draw_rect(Rect2(-34, -53, 68, 5), Color("2b1935"))
 		draw_rect(Rect2(-34, -53, 68.0 * health / max_health, 5), Color("a9dfb3"))
+
+var blade_hits := 0
+
+func receive_blade_hit() -> void:
+	blade_hits += 1
+	if blade_hits >= 3:
+		blade_hits = 0
+		take_damage(1)
