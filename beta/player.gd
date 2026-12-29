@@ -20,6 +20,8 @@ func _ready() -> void:
 	has_sword = false
 	_blade.texture = preload("res://beta/espada.svg")
 	_blade.modulate = Color.WHITE
+	# El filo detecta cuerpos al atacar, pero no es un obstaculo para las flechas.
+	_hitbox.collision_layer = 0
 	z_index = 5
 
 func _physics_process(delta: float) -> void:
