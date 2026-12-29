@@ -6,7 +6,7 @@ const TITLES := {
 	"arrival": "UMBRAL DE LLEGADA", "hall": "PRIMER HALL", "boxes": "EL PESO DEL CAMINO",
 	"lever": "TRES PALANCAS", "torches": "LUCES EN LA PIEDRA", "slimes": "SALA DE LIMOS",
 	"mixed": "ENTRE SALTOS Y MECANISMOS", "empty": "UNA PARED EN SILENCIO",
-	"miniboss": "GUARDIAN DEL PASILLO", "hall2": "SEGUNDO HALL · FIN DEL CORTE BETA"
+	"miniboss": "GUARDIAN DEL PASILLO", "hall2": "SEGUNDO HALL", "lights2": "TRES BRASAS", "shrine": "PEDESTAL DE LUZ"
 }
 
 static func get_room(id: String) -> Dictionary:
@@ -66,9 +66,18 @@ static func get_room(id: String) -> Dictionary:
 			data.hint = "El guardian prepara cada salto. Dispara y aprovecha su pausa al aterrizar."
 		"hall2":
 			data.size = Vector2(720, 624)
-			data.doors = [door(Vector2(0, 312), "miniboss", Vector2(0, -216), "Volver al pasillo")]
+			data.doors = [door(Vector2(0, 312), "miniboss", Vector2(0, -216), "Volver al pasillo"), door(Vector2(-360, 120), "lights2", Vector2(372, 0), "Tres brasas")]
 			data.props = [prop("torch", Vector2(-288, -192), true), prop("torch", Vector2(288, -192), true)]
-			data.hint = "Primera etapa completada. Espada, sombras, llaves y jefe final: proxima entrega."
+			data.hint = "La puerta suroeste conduce a las brasas."
+		"lights2":
+			data.doors = [door(Vector2(480, 0), "hall2", Vector2(-240, 120), "Hall II"), door(Vector2(-480, 0), "shrine", Vector2(372, 0), "Pedestal", "lights2")]
+			data.props = [prop("torch", Vector2(216, -150)), prop("torch", Vector2(-210, -150)), prop("torch", Vector2(-160, 165))]
+			data.holes = [Rect2(-60,-160,120,280)]
+			data.hint = "Grabado en la piedra: alba (este), ocaso (oeste), ceniza (sur). Enciende las tres en orden."
+		"shrine":
+			data.doors = [door(Vector2(480, 0), "lights2", Vector2(-370, 0), "Tres brasas")]
+			data.props = [prop("sword", Vector2.ZERO)]
+			data.hint = "Acercate al pedestal y pulsa E."
 	return data
 
 static func prop(kind: String, position: Vector2, active: bool = false) -> Dictionary:

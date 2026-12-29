@@ -60,6 +60,7 @@ func prompt() -> String:
 		"torch": return "E  Encender antorcha" if not active else "Antorcha encendida"
 		"lever": return "E  Accionar palanca" if not active else "Palanca activada"
 		"box": return "E  Empujar caja (mira hacia ella)"
+		"sword": return "" if active else "E  Recoger espada luminosa"
 		"inscription": return "E  Observar inscripcion"
 	return ""
 
@@ -125,6 +126,12 @@ func _draw() -> void:
 			draw_line(Vector2(-19, -7), Vector2(19, -7), Color("b48d6c"), 6.0)
 			draw_circle(Vector2(0, -29), 12.0, Color("bda17a"))
 			draw_circle(Vector2(0, -10), 6.0, cyan)
+		"sword":
+			draw_rect(Rect2(-26, 2, 52, 14), Color("816f99"))
+			if not active:
+				draw_colored_polygon(PackedVector2Array([Vector2(-4,-4),Vector2(-4,-36),Vector2(0,-45),Vector2(4,-36),Vector2(4,-4)]), Color("adffea"))
+				draw_line(Vector2(-10,-5),Vector2(10,-5),Color("e5be7a"),4)
+				draw_line(Vector2(0,-4),Vector2(0,4),Color("e5be7a"),4)
 		"inscription":
 			draw_rect(Rect2(-64, -24, 128, 48), Color("4a365a"))
 			for i in 4:

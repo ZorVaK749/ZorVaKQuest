@@ -8,15 +8,15 @@ Juego personal top-down en Godot 4. Vision aprobada: aventura RPG original de ex
 - Biblia v0.1 y GDD completo: fuentes de trabajo privadas conservadas localmente, excluidas del repositorio publico. No se publican sus antecedentes biograficos.
 - [Backlog verificable](docs/Backlog.md): dependencias y criterios de aceptacion.
 
-La aclaracion mas reciente del autor cambia el inicio: solo arco al llegar, espada luminosa encontrada en la mazmorra. La nueva beta implementa la primera etapa con arco; el hallazgo de espada pertenece al siguiente corte. El [plano aprobado del Nivel 1](docs/Nivel_1.md) describe tambien partes aun no implementadas. Las fuentes privadas conservan las decisiones anteriores como historial; las instrucciones y aclaraciones actuales prevalecen.
+La aclaracion mas reciente del autor cambia el inicio: solo arco al llegar, espada luminosa encontrada en la mazmorra. La nueva beta implementa la primera etapa con arco; el hallazgo de espada se juega ahora en el segundo Hall. El [plano aprobado del Nivel 1](docs/Nivel_1.md) describe tambien partes aun no implementadas. Las fuentes privadas conservan las decisiones anteriores como historial; las instrucciones y aclaraciones actuales prevalecen.
 
-## Probar la beta 0.2 (arranque actual)
+## Probar la beta (arranque actual)
 
 Abre el `project.godot` de la raiz y pulsa **F5**: arranca `beta/nivel_1.tscn`.
 
-- WASD/flechas: mover y orientar. Espacio/click: disparar. E: interactuar, empujar cajas o atravesar puertas. TAB: plano. R tras morir: reintentar sala.
+- WASD/flechas: mover y orientar. Espacio/click: usar el arma activa. E: interactuar, empujar cajas o atravesar puertas. TAB: plano. R tras morir: reintentar sala.
 - Llegada con dummy y mecanismos, Hall de ocho puertas, cinco salas con objetivo y una misteriosa, cinco marcas y minijefe limo.
-- Termina al llegar al segundo Hall. Espada, sombras, llaves y jefe final no estan implementados todavia.
+- Tras el minijefe, entra por el suroeste del Hall II. Resuelve las tres brasas (este, oeste, sur), entra al pedestal y recoge la espada con E. El texto aparece letra a letra: E revela el texto restante, otra E cierra. Lejos de objetos y puertas, E alterna arco y espada. El arma se conserva al reintentar. Las sombras, las medias llaves y el jefe final siguen pendientes.
 - Salas completas se conservan al morir **solo durante esta partida**, sin guardado en disco. Incompletas se reinician al reentrar. Sin caidas ni mejoras de armas; arte provisional.
 - [Informe, controles, supuestos, archivos y pruebas](docs/Beta_0.2.md).
 
@@ -75,13 +75,14 @@ La persecucion actual no busca rutas alrededor de obstaculos. Los enemigos se de
 
 ## Validacion
 
-137 comprobaciones automaticas: 13 originales de salud/combate, 16 originales de progresion, 60 de la beta y 48 de impactos contra limos. La suite de impactos tambien pasa a 30 y 120 pasos fisicos/s sin cambiar la configuracion del juego. Revision de capturas reales de cuatro salas beta, no una partida manual completa. Detalle en `docs/Beta_0.2.md`.
+Validacion historica de la primera etapa: 137 comprobaciones automaticas: 13 originales de salud/combate, 16 originales de progresion, 60 de la beta y 48 de impactos contra limos. La suite de impactos tambien pasa a 30 y 120 pasos fisicos/s sin cambiar la configuracion del juego. Revision de capturas reales de cuatro salas beta, no una partida manual completa. Detalle en `docs/Beta_0.2.md`.
 
 ```powershell
 godot --headless --path . --script res://tests/smoke.gd
 godot --headless --path . --script res://tests/progression.gd
 godot --headless --path . --script res://tests/beta.gd
 godot --headless --path . --script res://tests/arrow_hits.gd
+godot --headless --path . --script res://tests/hall2.gd
 ```
 
 El proyecto declara 4.7 en config/features; no se cambio esa configuracion. Usa preferentemente la version con la que trabajabas.

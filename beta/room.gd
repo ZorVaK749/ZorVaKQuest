@@ -135,7 +135,9 @@ func nearby(player: Node2D) -> Dictionary:
 func interact(player: Node2D) -> void:
 	var item := nearby(player)
 	if item.has("prop"):
-		if item.prop.kind == "inscription":
+		if item.prop.kind == "sword" and not player.has_sword:
+			level.receive_sword()
+		elif item.prop.kind == "inscription":
 			level.show_message("Grabado: primero el extremo izquierdo, despues el derecho y por ultimo el centro. Ayuda opcional, sin marca.")
 		elif not level.is_completed(data.id) or data.id == "hall":
 			if not item.prop.interact(player):
@@ -150,6 +152,15 @@ func interact(player: Node2D) -> void:
 func _on_prop_changed(item: Node2D) -> void:
 	if restoring or level.is_completed(data.id):
 		return
+	if data.id == "lights2" and item.kind == "torch":
+		if props.find(item) != lever_progress:
+			for torch in props:
+				torch.active = false
+				torch.refresh()
+			lever_progress = 0
+			level.show_message("Las brasas se apagan. Sigue el grabado: este, oeste, sur.")
+		else:
+			lever_progress += 1
 	if data.id == "lever" and item.kind == "lever":
 		var expected := [0, 2, 1]
 		if props.find(item) != expected[lever_progress]:
@@ -175,7 +186,7 @@ func check_completion() -> void:
 	match data.id:
 		"arrival": solved = _all_props_active()
 		"boxes": solved = find_prop("plate").active
-		"lever": solved = lever_progress == 3
+		"lever", "lights2": solved = lever_progress == 3
 		"torches": solved = _all_props_active()
 		"slimes", "miniboss": solved = enemy_count == 0
 		"mixed": solved = enemy_count == 0 and find_prop("lever").active
@@ -245,8 +256,8 @@ func _draw() -> void:
 			var labels := {"dummy": "DISPARA", "torch": "ENCIENDE", "lever": "ACCIONA", "plate": "PESO", "box": "EMPUJA"}
 			draw_string(_font, item.position + Vector2(-38, 48), labels[item.kind], HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("b7a8c9"))
 	if data.id == "hall2":
-		for point in [Vector2(-344, 120), Vector2(-344, -120), Vector2(344, 120), Vector2(344, -120)]:
+		for point in [Vector2(-344, -120), Vector2(344, 120), Vector2(344, -120)]:
 			draw_rect(Rect2(point - Vector2(10, 32), Vector2(20, 64)), Color("635077"))
 			draw_line(point - Vector2(5, 24), point + Vector2(5, 24), Color("a889c0"), 2.0)
-		draw_string(_font, Vector2(-230, -45), "ESPADA Y SOMBRAS · PROXIMAMENTE", HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color("c3afdb"))
-		draw_string(_font, Vector2(-198, 5), "Has completado la primera etapa de la beta.", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color("8fe4da"))
+		draw_string(_font, Vector2(-230, -45), "TRES BRASAS  ←", HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color("c3afdb"))
+		draw_string(_font, Vector2(-198, 5), "El corredor de la izquierda esta abierto.", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color("8fe4da"))
